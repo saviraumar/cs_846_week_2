@@ -1,0 +1,28 @@
+```html
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Microblog</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <header>
+    <h1><a href="/">Microblog</a></h1>
+    <nav>
+      {% if user %}
+        <span>Hi, {{ user.display_name }}</span>
+        <a href="/users/{{ user.username }}">Profile</a>
+        <form method="post" action="/logout" style="display:inline"><button>Logout</button></form>
+      {% else %}
+        <a href="/login">Login</a> | <a href="/register">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Microblog demo</footer>
+</body>
+</html>
+```

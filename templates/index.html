@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+  <section id="composer">
+    {% if user %}
+    <form method="post" action="/posts">
+      <textarea name="content" rows="3" maxlength="280" placeholder="What's happening?"></textarea><br/>
+      <button type="submit">Post</button>
+    </form>
+    {% else %}
+      <p><a href="/login">Log in</a> to post.</p>
+    {% endif %}
+  </section>
+  <section id="feed">
+    {% for item in posts %}
+      <article class="post">
+        <header>
+          <a href="/users/{{ item.author.username }}">{{ item.author.display_name }}</a>
+          <span class="meta">{{ item.post.created_at }}</span>
+        </header>
+        <p>{{ item.post.content }}</p>
+        {% if item.post.reply_to_id %}
+          <p class="reply">Reply to post #{{ item.post.reply_to_id }}</p>
+        {% endif %}
+        <form method="post" action="/posts/{{ item.post.id }}/like" style="display:inline;">
+          <button type="submit">Like ({{ item.likes_count }})</button>
+        </form>
+        {% if user %}
+        <form method="post" action="/posts" style="display:inline;">
+          <input type="hidden" name="reply_to_id" value="{{ item.post.id }}"/>
+          <input name="content" placeholder="Reply" maxlength="280"/>
+          <button type="submit">Reply</button>
+        </form>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </section>
+{% endblock %}
